@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+/*//////////////////////////////
+        Table of Contents
+        1. Global Styles
+        2. Typography
+        3. Layout
+            3.1 Reusables
+            3.2 Other
+        4. Areas
+            4.1 Header
+            4.2 USP's
+            4.3 Quote
+        5. Media Queries
+//////////////////////////// */
+
+/* ------------------------------- 1. Global Styles ---------------------------------- */
+
+:root {
+    --primary: #161747;
+    --primary-light: #dcdcf4;
+    --secondary: #6AE3FB;
+    --white: #ffffff;
+    --black: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary);
+}
+
+/* ------------------------------- 2. Typography ---------------------------------- */
+
+
+button, input {
+    font-family: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+}
+
+h1 {
+    font-size: 52px;
+    line-height: 1.2;
+}
+
+p {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+/* ------------------------------- 3. Layout ---------------------------------- */
+
+/* ---------------------- 3.1 Reusables ---------------------- */
+.outer-container {
+    display:flex;
+    /*breedte*/
+    flex-direction:row;
+    justify-content:center;
+    /*border: 2px solid black;*/
+}
+
+.inner-container {
+    /*1400px kan ook*/
+    flex-basis: 1200px;
+    flex-grow: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 20px;
+    /*border: 2px dashed orange;*/
+}
+
+/* ---------------------- 3.2 Other -------------------------- */
+
+a,
+a:visited,
+a:link {
+    text-decoration: none;
+    color: var(--white);
+}
+
+button {
+    background-color: var(--secondary);
+    border-radius: 20px;
+    border: none;
+    color: var(--primary);
+    padding: 12px 24px;
+}
+button:hover {
+    cursor: pointer;
+}
+
+/* ------------------------------- 4. Areas ---------------------------------- */
+/* ---------------------- 4.1 Header ------------------------- */
+.header-section {
+
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.header-navigation{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    /*border: 2px  dashed red;*/
+    width: 100%;
+    padding: 20px 0;
+}
+
+.header-navigation ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+    /*border: 2px  solid deeppink;*/
+    flex-basis: 440px;
+}
+
+.header-content-wrapper{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /*border: 2px solid green;*/
+    width: 1000px;
+}
+.header-content-text{
+    /*border: 2px dashed red;*/
+    flex-basis: 400px;
+}
+.header-content-image{
+    flex-basis: 600px;
+    width: 600px;
+    /*border: 2px solid yellow;*/
+}
+/* ---------------------- 4.2 UPS's ------------------------- */
+.usp-section{
+    background-color: var(--white);
+}
+.ups-article img {
+    max-width: 50px;
+    margin: 16px 0 ;
+}
+
+.ups-article {
+    text-align: center;
+    flex-basis: 250px;
+    /*border: 2px dashed red;*/
+    flex-wrap: wrap;
+}
+
+.inner-container__usp_grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 20px;
+    padding: 100px 0;
+
+    flex-basis: 1200px;
+    flex-wrap: wrap;
+    flex-grow: 0;
+    row-gap: 16px;
+    column-gap: 16px;
+    /*border: 2px dashed orange;*/
+}
+
+/* ---------------------- 4.3 Quote ------------------------ */
+.quote-section{
+    background-color: var(--primary-light);
+}
+
+.inner-container__quote {
+    flex-basis: 800px;
+    flex-grow: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 20px;
+    padding: 30px 0;
+    /*border: 2px dashed orange;*/
+}
+/* ------------------------------ 5. Media Queries -------------------------- */
+
+@media screen and (max-width: 576px){
+    .header-navigation{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 40%;
+    }
+    .header-content-wrapper{
+        flex-direction: column-reverse;
+        justify-content: space-between;
+        align-items: center;
+        padding: 30px 0 60px 0;
+    }
+    .header-content-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 40%;
+    }
+
+    .header-content-image{
+        flex-basis: auto;
+    }
+
+    .inner-container__usp_grid {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    }
+    .quote-section{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 40px;
+    }
+}
